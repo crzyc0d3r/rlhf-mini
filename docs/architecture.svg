@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="784" height="764" viewBox="0 0 784 764" role="img" aria-labelledby="title description">
+  <title id="title">RLHF and DPO on a bigram language model workflow from Reference policy to Evaluation table</title>
+  <desc id="description">Reference policy SFT stand-in → Simulated annotators hidden gold utility + BT noise (sample pairs). Simulated annotators hidden gold utility + BT noise → Reward model Bradley-Terry on unigram features (preference pairs). Reward model Bradley-Terry on unigram features → RL alignment policy gradient + KL anchor. Reference policy SFT stand-in → RL alignment policy gradient + KL anchor (KL anchor). Reward model Bradley-Terry on unigram features → RL with beta = 0 reward hacking demo. Simulated annotators hidden gold utility + BT noise → DPO no reward model, no rollouts (same pairs). Reference policy SFT stand-in → DPO no reward model, no rollouts (log-rati). RL alignment policy gradient + KL anchor → Evaluation table proxy vs gold vs KL. RL with beta = 0 reward hacking demo → Evaluation table proxy vs gold vs KL. DPO no reward model, no rollouts → Evaluation table proxy vs gold vs KL.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="782" height="762" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M348.5,76.2 C348.5,96.54 348.5,122.28 348.5,145.64" class="edge-bg"/><path d="M348.5,76.2 C348.5,96.54 348.5,122.28 348.5,145.64" class="edge"/><polygon class="arrow" points="352.1,145.57 348.5,155.87 344.89,145.57"/></g>
+    <g class="gray"><path d="M302,259.43 C297.32,266.57 293.28,274.17 290.5,282.01 285.31,296.66 284.23,313.08 285.18,328.67" class="edge-bg"/><path d="M302,259.43 C297.32,266.57 293.28,274.17 290.5,282.01 285.31,296.66 284.23,313.08 285.18,328.67" class="edge"/><polygon class="arrow" points="288.75,328.15 286.17,338.75 281.58,328.85"/></g>
+    <g class="gray"><path d="M239.93,442.26 C225.49,454.27 209.9,467.26 195,479.66" class="edge-bg"/><path d="M239.93,442.26 C225.49,454.27 209.9,467.26 195,479.66" class="edge"/><polygon class="arrow" points="197.55,482.22 187.33,486.04 192.94,476.68"/></g>
+    <g class="violet"><path d="M284,76.48 C252.79,97.5 217.06,126.29 193.5,160.01 127.29,254.76 119.6,394.57 121.52,474.78" class="edge-bg"/><path d="M284,76.48 C252.79,97.5 217.06,126.29 193.5,160.01 127.29,254.76 119.6,394.57 121.52,474.78" class="edge dash"/><polygon class="arrow" points="125.11,474.21 121.83,484.62 117.9,474.44"/></g>
+    <g class="gray"><path d="M336.42,442.26 C348.15,457.34 361.07,473.95 372.79,489.02" class="edge-bg"/><path d="M336.42,442.26 C348.15,457.34 361.07,473.95 372.79,489.02" class="edge"/><polygon class="arrow" points="375.58,486.74 379.06,497.08 369.89,491.17"/></g>
+    <g class="gray"><path d="M421.22,259.42 C430.39,266.61 439.39,274.23 447.5,282.01 463.04,296.89 461.17,305.99 477.5,320.01 483.49,325.15 489.91,330.11 496.55,334.84" class="edge-bg"/><path d="M421.22,259.42 C430.39,266.61 439.39,274.23 447.5,282.01 463.04,296.89 461.17,305.99 477.5,320.01 483.49,325.15 489.91,330.11 496.55,334.84" class="edge"/><polygon class="arrow" points="498.2,331.6 504.67,340.39 494.13,337.56"/></g>
+    <g class="violet"><path d="M449.16,76.34 C460.73,82.91 471.83,90.44 481.5,99.01 552.72,162.07 562.33,191.79 592.5,282.01 597.42,296.71 600.32,313.1 602,328.62" class="edge-bg"/><path d="M449.16,76.34 C460.73,82.91 471.83,90.44 481.5,99.01 552.72,162.07 562.33,191.79 592.5,282.01 597.42,296.71 600.32,313.1 602,328.62" class="edge dash"/><polygon class="arrow" points="605.57,328.07 602.87,338.64 598.38,328.69"/></g>
+    <g class="gray"><path d="M230.81,588.47 C259.15,601.64 289.59,615.8 317.22,628.64" class="edge-bg"/><path d="M230.81,588.47 C259.15,601.64 289.59,615.8 317.22,628.64" class="edge"/><polygon class="arrow" points="318.73,625.37 326.55,632.98 315.69,631.91"/></g>
+    <g class="gray"><path d="M410.5,576.77 C410.5,590.32 410.5,605.88 410.5,620.45" class="edge-bg"/><path d="M410.5,576.77 C410.5,590.32 410.5,605.88 410.5,620.45" class="edge"/><polygon class="arrow" points="414.1,620.33 410.5,630.63 406.89,620.33"/></g>
+    <g class="gray"><path d="M602.24,442.38 C598.86,484.7 588.26,545.61 556.5,588.01 545,603.36 529.81,616.35 513.58,627.2" class="edge-bg"/><path d="M602.24,442.38 C598.86,484.7 588.26,545.61 556.5,588.01 545,603.36 529.81,616.35 513.58,627.2" class="edge"/><polygon class="arrow" points="515.58,630.2 504.94,632.62 511.75,624.09"/></g>
+    <g class="ink"><rect class="node" x="238.5" y="0.01" width="220" height="76" rx="14"/><circle class="well" cx="269.5" cy="38.01" r="20"/><use xlink:href="#i-shield" transform="translate(256.3,24.81) scale(.55)"/><text x="369.5" y="32.51" class="main">Reference policy</text><text x="369.5" y="55.51" class="sub">SFT stand-in</text></g>
+    <g class="blue"><rect class="node" x="207.5" y="160.01" width="282" height="99" rx="14"/><circle class="well" cx="238.5" cy="209.51" r="20"/><use xlink:href="#i-stack" transform="translate(225.3,196.31) scale(.55)"/><text x="369.5" y="192.51" class="main">Simulated annotators</text><text x="369.5" y="215.51" class="sub">hidden gold utility + BT</text><text x="369.5" y="238.51" class="sub">noise</text></g>
+    <g class="violet"><rect class="node" x="148.5" y="343.01" width="300" height="99" rx="14"/><circle class="well" cx="179.5" cy="392.51" r="20"/><use xlink:href="#i-scale" transform="translate(166.3,379.31) scale(.55)"/><text x="319.5" y="375.51" class="main">Reward model</text><text x="319.5" y="398.51" class="sub">Bradley-Terry on unigram</text><text x="319.5" y="421.51" class="sub">features</text></g>
+    <g class="violet"><rect class="node" x="0" y="489.01" width="251" height="99" rx="14"/><circle class="well" cx="31" cy="538.51" r="20"/><use xlink:href="#i-shield" transform="translate(17.8,525.31) scale(.55)"/><text x="146.5" y="521.51" class="main">RL alignment</text><text x="146.5" y="544.51" class="sub">policy gradient + KL</text><text x="146.5" y="567.51" class="sub">anchor</text></g>
+    <g class="violet"><rect class="node" x="278" y="500.51" width="265" height="76" rx="14"/><circle class="well" cx="309" cy="538.51" r="20"/><use xlink:href="#i-scale" transform="translate(295.8,525.31) scale(.55)"/><text x="431.5" y="533.01" class="main">RL with beta = 0</text><text x="431.5" y="556.01" class="sub">reward hacking demo</text></g>
+    <g class="violet"><rect class="node" x="475" y="343.01" width="257" height="99" rx="14"/><circle class="well" cx="506" cy="392.51" r="20"/><use xlink:href="#i-scale" transform="translate(492.8,379.31) scale(.55)"/><text x="624.5" y="375.51" class="main">DPO</text><text x="624.5" y="398.51" class="sub">no reward model, no</text><text x="624.5" y="421.51" class="sub">rollouts</text></g>
+    <g class="ink"><rect class="node" x="289" y="635.01" width="243" height="76" rx="14"/><circle class="well" cx="320" cy="673.01" r="20"/><use xlink:href="#i-scale" transform="translate(306.8,659.81) scale(.55)"/><text x="431.5" y="667.51" class="main">Evaluation table</text><text x="431.5" y="690.51" class="sub">proxy vs gold vs KL</text></g>
+    <g class="gray"><rect class="pill" x="352.5" y="103.01" width="119" height="30" rx="10"/><text x="412" y="123.61" class="badge">sample pairs</text></g>
+    <g class="gray"><rect class="pill" x="294.5" y="286.01" width="147" height="30" rx="10"/><text x="368" y="306.61" class="badge">preference pairs</text></g>
+    <g class="violet"><rect class="pill" x="144.2" y="286.01" width="99" height="30" rx="10"/><text x="193.7" y="306.61" class="badge">KL anchor</text></g>
+    <g class="gray"><rect class="pill" x="481.5" y="286.01" width="105" height="30" rx="10"/><text x="534" y="306.61" class="badge">same pairs</text></g>
+    <g class="violet"><rect class="pill" x="587.98" y="194.51" width="80" height="30" rx="10"/><text x="627.98" y="215.11" class="badge">log-rati</text></g>
+  </g>
+</svg>

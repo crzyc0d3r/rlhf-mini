@@ -1,4 +1,4 @@
-# rlhf-mini
+# RLHF and DPO on a bigram language model
 
 The full RLHF pipeline — preference collection, Bradley-Terry reward modeling,
 KL-anchored policy optimization, reward hacking, and DPO — reproduced with exact
@@ -20,12 +20,14 @@ every log-prob and gradient is exact:
    It's deliberately misspecified (unigram features vs. an order-dependent gold
    preference), like every real reward model is an imperfect proxy.
 4. **RL with a KL anchor** — policy-gradient optimization of
-   `r̂(y) − β·log(π(y)/π_ref(y))`. The KL term is what keeps the model from
+   $`\hat r(y)-\beta\log(\pi(y)/\pi_{\mathrm{ref}}(y))`$. The KL term is what keeps the model from
    drifting away from its reference.
 5. **Reward hacking, on demand** — set `β = 0` and watch proxy reward soar while
    gold utility collapses: the policy exploits the reward model's blind spots.
 6. **DPO** — the simpler alternative that skips the reward model and rollouts
-   entirely, optimizing `−log σ(β(Δlogπ(y_w) − Δlogπ(y_l)))` directly on pairs.
+   entirely, optimizing $`-\log\sigma(\beta[\Delta(y_w)-\Delta(y_l)])`$ directly on pairs.
+   Here $`\Delta(y)=\log\pi(y)-\log\pi_{\mathrm{ref}}(y)`$ for a preferred
+   completion $`y_w`$ and a rejected completion $`y_l`$.
 
 The final table compares all four policies on proxy reward, gold utility, and KL
 to the reference — making over-optimization visible as a number, not a vibe.
@@ -49,19 +51,7 @@ Reference reading and production implementations:
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    REF[Reference policy<br/>SFT stand-in] -->|sample pairs| ANN[Simulated annotators<br/>hidden gold utility + BT noise]
-    ANN -->|preference pairs| RM[Reward model<br/>Bradley-Terry on unigram features]
-    RM --> RL[RL alignment<br/>policy gradient + KL anchor]
-    REF -.KL anchor.-> RL
-    RM --> HACK[RL with beta = 0<br/>reward hacking demo]
-    ANN -->|same pairs| DPO[DPO<br/>no reward model, no rollouts]
-    REF -.log-ratio.-> DPO
-    RL --> EVAL[Evaluation table<br/>proxy vs gold vs KL]
-    HACK --> EVAL
-    DPO --> EVAL
-```
+![RLHF and DPO on a bigram language model workflow from Reference policy to Evaluation table](docs/architecture.svg)
 
 ## Run it
 
