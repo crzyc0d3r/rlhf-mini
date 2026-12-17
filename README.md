@@ -22,7 +22,7 @@ every log-prob and gradient is exact:
 4. **RL with a KL anchor** — policy-gradient optimization of
    $`\hat r(y)-\beta\log(\pi(y)/\pi_{\mathrm{ref}}(y))`$. The KL term is what keeps the model from
    drifting away from its reference.
-5. **Reward hacking, on demand** — set `β = 0` and watch proxy reward soar while
+5. **Reward hacking, on demand** — set $`\beta=0`$ and watch proxy reward soar while
    gold utility collapses: the policy exploits the reward model's blind spots.
 6. **DPO** — the simpler alternative that skips the reward model and rollouts
    entirely, optimizing $`-\log\sigma(\beta[\Delta(y_w)-\Delta(y_l)])`$ directly on pairs.
@@ -61,7 +61,7 @@ python main.py
 ```
 
 Expected output: reward-model holdout accuracy around 0.7–0.8, then a table where
-the KL-anchored policy lifts both proxy and gold scores, the `β=0` policy posts
+the KL-anchored policy lifts both proxy and gold scores, the $`\beta=0`$ policy posts
 the best proxy score with a *negative* gold utility and degenerate samples
 (reward hacking), and DPO lands near the anchored policy without ever training a
 reward model.
